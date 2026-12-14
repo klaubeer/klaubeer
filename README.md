@@ -1,112 +1,69 @@
-[English version here](readmeEN.md)
+[English version](readmeEN.md)
 
+# Klauber Fischer
 
+**Engenheiro de IA.** Construo agentes, sistemas RAG e automações com LLMs, da arquitetura ao deploy.
 
-<h1 align="center">Klauber Fischer</h1>
+Hoje trabalho com IA na Techfin (TOTVS + Itaú). Antes disso, passei anos implantando ERP em empresas, e é de lá que vem meu foco: IA que resolve um problema de negócio, não só uma demo.
 
-
-<p align="center">
-AI Engineer | LLM Applications | Multi-Agent Systems | RAG | Automation
-</p>
-<p align="center">https://klauberfischer.online/</p>
+[Portfólio](https://klauberfischer.online/) · [LinkedIn](https://linkedin.com/in/klaubeer) · [klaubeer@gmail.com](mailto:klaubeer@gmail.com)
 
 ---
 
-## 🚀 O que eu construo
- 
-- **Agentes de IA Autônomos** — sistemas multi-agente orquestrados com memória, ferramentas e lógica de decisão
-- **RAG em Produção** — recuperação híbrida (BM25 + vetorial), reranking, estratégia de chunks, avaliado com RAGAS
-- **Interfaces com LLM** — copilots NL→SQL, busca semântica, UIs conversacionais
-- **Automação de Workflows** — pipelines com IA substituindo processos manuais em escala
-- **LLMOps** — monitoramento de custo de tokens, rastreamento de latência, observabilidade para sistemas LLM
- 
+## Projetos em destaque
+
+### [Vértice](https://github.com/klaubeer/vertice-ai) · [demo ao vivo](https://vertice.klauberfischer.online/)
+Atendimento multi-agente para uma rede de lojas fictícia. Um roteador encaminha cada pergunta para o agente de cliente, estoque, RH ou BI.
+
+- Busca híbrida (vetorial + BM25) com reranking por cross-encoder
+- Tool calling para consultas estruturadas de estoque, em vez de deixar o modelo adivinhar
+- Observabilidade com Langfuse
+
+`Python` `Claude` `ChromaDB` `Streamlit` `Langfuse`
+
+### [Sentinela](https://github.com/klaubeer/sentinela-ai) · [ver em GIF](https://github.com/klaubeer/sentinela-ai/blob/main/sentinela.gif)
+Avaliação e observabilidade para aplicações com LLM. Um decorator captura cada chamada, e as avaliações rodam em background.
+
+- LLM-as-judge para fidelidade, relevância, toxicidade e coerência, além de detecção de PII
+- Detecção de drift e testes de regressão com datasets golden
+- Avaliações em fila, sem travar a aplicação monitorada
+
+`Python` `FastAPI` `Celery` `Redis` `PostgreSQL`
+
+### [Cookie Cash](https://github.com/klaubeer/cookie-cash)
+Controle financeiro pelo WhatsApp para um negócio de cookies artesanais. Aceita texto, áudio ou foto de recibo e lança tudo em uma planilha.
+
+- Quando a confiança da extração é baixa, o bot pede confirmação antes de salvar
+- Webhook responde na hora, e o processamento roda em uma fila assíncrona
+
+`Python` `FastAPI` `GPT-4o mini` `Whisper` `Google Sheets`
+
+### [Postador](https://github.com/klaubeer/postador-ai-agent) · [demo ao vivo](https://postador.klauberfischer.online/)
+Agente que conversa com o usuário e gera o post completo: ideia, legenda, hashtags e imagem.
+
+- Um planner coleta o contexto e só então aciona o pipeline de geração
+- Cada etapa é um nó independente no LangGraph
+
+`Python` `LangGraph` `FastAPI` `FAISS` `OpenAI`
+
 ---
- 
-## 🧠 Stack
 
-**IA / LLMs**
-`OpenAI GPT` `Anthropic Claude` `Google Gemini` `LangChain` `LangGraph` `CrewAI` `MCP (Model Context Protocol)` `Function Calling / Tool Use` `Embeddings` `Prompt Engineering` `RAGAS` `LLM-as-Judge` `Avaliação de LLMs`
+## Outros projetos
 
-**Recuperação & Busca**
-`Hybrid Search (BM25 + Vetorial)` `Busca Semântica` `Reranking` `FAISS` `Chroma` `Pinecone` `Qdrant` `pgvector`
+| Projeto | O que faz |
+|---|---|
+| [Trippin'](https://github.com/klaubeer/trippin) | Quatro agentes montam três roteiros de viagem em paralelo |
+| [TradeScan](https://github.com/klaubeer/trade-scan) | Backtester de setups para mini-índice, mini-dólar e BITFUT |
+| [Data Navigator](https://github.com/klaubeer/ai-metadata-catalog) | Catálogo de metadados com busca em linguagem natural |
+| [Markito's](https://github.com/klaubeer/ai-marketing-agency) · [demo](https://mkto.klauberfischer.online/) | Agentes que simulam uma agência de marketing |
+| [Review Analyzer](https://github.com/klaubeer/review-analyzer) | Pipeline de ML para sentimento em avaliações de e-commerce |
+| [Slack Sales Copilot](https://github.com/klaubeer/slack-sales-copilot) · [vídeo](https://youtu.be/xrpBH9gVwJQ) | Analisa oportunidades de venda dentro do Slack |
 
-**Backend & Infraestrutura**
-`Python` `FastAPI` `Django` `Docker` `REST APIs` `WebSockets` `Celery` `Redis` `CI/CD`
-
-**Frontend**
-`React` `Next.js` `Tailwind CSS` `Streamlit`
-
-**Dados & Storage**
-`PostgreSQL` `Supabase` `SQL` `Bancos de Dados Vetoriais`
-
-**Cloud & Deploy**
-`Azure` `AWS` `Vercel`
-
-**Automação & Workflows**
-`n8n` `Make` `Zapier` `Orquestração com LLM`
-
-**LLMOps & Observabilidade**
-`LangSmith` `Langfuse` `Guardrails` `Drift Detection` `Regression Testing` `Monitoramento de tokens` `Rastreamento de latência`
- 
 ---
- 
-## 📦 Projetos (clique no nome para acessar o repositório)
 
-### ✈️ [Trippin'](https://github.com/klaubeer/trippin)
-Planejamento de viagens com inteligência artificial. Informe o seu destino e data de início e fim da viagem. Quatro agentes de IA trabalham em paralelo e entregam três roteiros completos — econômico, conforto e premium — com voos, hospedagem, atividades diárias, mapa interativo e PDF para download.
-Acesso: https://trippin.klauberfischer.online/pt-BR
+## Stack
 
-### 🤖 [Vertice](https://github.com/klaubeer/Vertice-IA) 
-**Atendimento autônomo inteligente com RAG avançado e orquestração multi-agente.**
-Sistema de suporte full-stack com coordenação multi-agente, recuperação híbrida e observabilidade pronta para produção. Construído para lidar com consultas reais de clientes de forma autônoma.
-Acesso: https://vertice.klauberfischer.online/
-
-### 🛡️ [Sentinela AI](https://github.com/klaubeer/sentinela-ai) 
-**Monitora, avalia e observa LLMs em produção — do trace à resposta.**
-SDK Python com decorator @observe(), avaliação automática (faithfulness, relevância, toxicidade, PII), guardrails síncronos, drift detection por janela de tempo, regression testing com datasets golden e dashboard interativo. Já monitora outros projetos como Vértice AI, Postador e Data Navigator.
-Acesso: https://sentinela.klauberfischer.online/
-
-### 🎲 [Trade Scan](https://github.com/klaubeer/trade-scan)
-**TradeScan é um backtester inteligente para day traders pessoa física.**
-O sistema permite carregar dados históricos de candles, definir setups operacionais, executar simulações de backtesting e obter estatísticas detalhadas — eliminando o viés emocional e o processo manual de validação em planilhas.
-Acesso: https://tradescan.klauberfischer.online/
-
-### 🗂️ [Data Navigator](https://github.com/klaubeer/ai-metadata-catalog) 
-**Catálogo inteligente de dados — explore datasets sem depender do time técnico.**
-Plataforma de metadados com IA onde analistas descobrem datasets, entendem schemas e consultam informações sem depender de engenharia. Acesso: https://navigator.klauberfischer.online/
-
-### 📱 [O Postador](https://github.com/klaubeer/postador-ai-agent)
-**Produção automatizada de conteúdo para redes sociais.**
-Plataforma com IA que gera, adapta e agenda conteúdo para redes sociais — reduzindo o tempo de produção com consistência de voz da marca.
-Acesso: https://postador.klauberfischer.online/
-
-### 📣 [AI Marketing Agency — Markito's](https://github.com/klaubeer/ai-marketing-agency) 
-**Sistema multi-agente que gera campanhas de marketing completas.**
-Orquestração de agentes autônomos simulando uma agência de marketing — do briefing à campanha completa, incluindo copy, segmentação e estratégia de canal.
-Acesso: https://mkto.klauberfischer.online/
- 
-### 💼 [Slack Sales Copilot](https://github.com/klaubeer/slack-sales-copilot)
-**IA para vendedores dentro do Slack — analisa oportunidades e sugere próximos passos.**
-Ferramenta LLM embarcada no Slack que ajuda vendedores a avaliar negócios e receber recomendações acionáveis sem sair do fluxo de trabalho.
- 
-### 🤝 [AI Agent Automation](https://github.com/klaubeer/ai-agent-automation)
-**Agente conversacional com acesso a base de conhecimento e execução de ações automatizadas.**
-Agente autônomo que integra com sistemas internos, consulta bases de conhecimento e executa ações — projetado para automação corporativa real.
-
-### 🏛️ [Democrata](https://github.com/klaubeer/municipal-ai-assistant)
-**IA para acesso cidadão a dados públicos governamentais**
-Permite que cidadãos consultem informações governamentais em linguagem natural — sem precisar navegar por portais institucionais complexos. Aproxima dados públicos do cidadão comum.
- 
----
- 
-## 📫 Contato
-
-- 📧 klaubeer@gmail.com
-- 💼 [linkedin.com/in/klaubeer](https://linkedin.com/in/klaubeer)
--  Acesse também: https://klauberfischer.online/
-
-## 📊 Stats
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=klaubeer&theme=dark" />
-</p>
+**IA:** OpenAI, Claude, LangChain, LangGraph, CrewAI, RAG, avaliação de LLMs  
+**Backend:** Python, FastAPI, Django, Celery, Redis  
+**Dados:** PostgreSQL, pgvector, ChromaDB, FAISS  
+**Infra:** Docker, Traefik, Linux, GitHub Actions
